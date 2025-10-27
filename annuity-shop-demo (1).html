@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annuity Shop - Admin Configuration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-weight: 400;
+            color: #425466;
+        }
+        h1, h2, h3, h4 {
+            color: #0A2540;
+            font-weight: 700;
+        }
+        .product-card {
+            transition: all 0.2s ease;
+        }
+        .product-card:hover {
+            border-color: #3B82F6;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+        }
+        .config-section {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .tab-button {
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <!-- Shield Icon Logo -->
+                    <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold" style="color: #0A2540;">Annuity Shop</h1>
+                        <p class="text-sm mt-1" style="color: #6B7A8E;">Admin Configuration</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm" style="color: #6B7A8E;">Sample Pension Fund</span>
+                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                        <span class="text-sm font-semibold text-blue-700">AD</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto px-6 py-8 pb-32">
+        <!-- Navigation Tabs -->
+        <div class="mb-8">
+            <div class="border-b border-gray-200">
+                <nav class="-mb-px flex space-x-8">
+                    <button onclick="showTab('life')" id="tab-life" class="tab-button border-b-2 border-blue-500 py-4 px-1 text-sm font-medium text-blue-600">
+                        Life Annuity Configuration
+                    </button>
+                    <button onclick="showTab('living')" id="tab-living" class="tab-button border-b-2 border-transparent py-4 px-1 text-sm font-medium hover:text-gray-700 hover:border-gray-300" style="color: #6B7A8E;">
+                        Living Annuity Configuration
+                    </button>
+                    <button onclick="showTab('fitscore')" id="tab-fitscore" class="tab-button border-b-2 border-transparent py-4 px-1 text-sm font-medium hover:text-gray-700 hover:border-gray-300" style="color: #6B7A8E;">
+                        FitScore Weights
+                    </button>
+                    <button onclick="showTab('guardrails')" id="tab-guardrails" class="tab-button border-b-2 border-transparent py-4 px-1 text-sm font-medium hover:text-gray-700 hover:border-gray-300" style="color: #6B7A8E;">
+                        Guardrails & Defaults
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Life Annuity Configuration Tab -->
+        <div id="content-life" class="tab-content">
+            <!-- Page Header -->
+            <div class="mb-12">
+                <h2 class="text-4xl font-bold mb-4" style="color: #0A2540; letter-spacing: -0.02em;">Life Annuity Configuration</h2>
+                <p class="text-lg max-w-3xl" style="color: #425466;">Configure life annuity products that provide guaranteed income for life. Set spouse protection levels, guarantee periods, and increase patterns to match your fund's strategy and member needs.</p>
+            </div>
+
+            <!-- Product Selection Section -->
+            <div>
+                <h3 class="text-xl font-bold mb-6" style="color: #0A2540;">Select Products to Configure</h3>
+                
+                <div class="space-y-4">
+                    <!-- Product 1: CPI-Linked -->
+                    <div class="product-card bg-white rounded-2xl border border-gray-200">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-5 flex-1">
+                                    <div class="w-14 h-14 bg-gradient-to-br from-purple-100 to-purple-50 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-7 h-7 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="text-lg font-bold mb-1" style="color: #0A2540;">CPI-Linked Life Annuity</h4>
+                                        <p class="text-base" style="color: #6B7A8E;">Income increases annually in line with official Stats SA CPI to protect purchasing power</p>
+                                    </div>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer ml-6">
+                                    <input type="checkbox" id="toggle-cpi" class="sr-only peer" onchange="toggleProduct('cpi')">
+                                    <div class="w-12 h-7 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500 shadow-inner"></div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Expandable Configuration -->
+                        <div id="config-cpi" class="config-section border-t border-gray-100 bg-gray-50 hidden">
+                            <div class="p-6">
+                                <!-- Note -->
+                                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6">
+                                    <p class="text-sm text-blue-900">
+                                        <strong class="font-semibold">Note:</strong> Increases are linked to official CPI published by Stats SA.
+                                    </p>
+                                </div>
+
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                    <!-- Left Column -->
+                                    <div class="space-y-6">
+                                        <!-- Spouse Continuation -->
+                                        <div>
+                                            <div class="flex items-center justify-between mb-3">
+                                                <label class="text-sm font-semibold" style="color: #0A2540;">Spouse Continuation</label>
+                                                <span id="cpi-spouse-value" class="text-sm font-bold text-blue-600">75%</span>
+                                            </div>
+                                            <input type="range" id="cpi-spouse" min="0" max="100" value="75" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-500" oninput="document.getElementById('cpi-spouse-value').textContent = this.value + '%'">
+                                            <div class="flex justify-between text-xs mt-2" style="color: #9CA3AF;">
+                                                <span>0%</span>
+                                                <span>100%</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Guarantee Period -->
+                                        <div>
+                                            <div class="flex items-center justify-between mb-3">
+                                                <label class="text-sm font-semibold" style="color: #0A2540;">Guarantee Period</label>
+                                                <span id="cpi-guarantee-value" class="text-sm font-bold text-blue-600">5 years</span>
+                                            </div>
+                                            <input type="range" id="cpi-guarantee" min="0" max="10" value="5" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-500" oninput="document.getElementById('cpi-guarantee-value').textContent = this.value + ' years'">
+                                            <div class="flex justify-between text-xs mt-2" style="color: #9CA3AF;">
+                                                <span>0 years</span>
+                                                <span>10 years</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right Column -->
+                                    <div class="space-y-6">
+                                        <!-- Annual Increase Date -->
+                                        <div>
+                                            <label class="block text-sm font-semibold mb-3" style="color: #0A2540;">Annual Increase Date</label>
+                                            <div class="grid grid-cols-2 gap-3">
+                                                <div>
+                                                    <label class="text-xs mb-1.5 block font-medium" style="color: #6B7A8E;">Day</label>
+                                                    <select class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none bg-white shadow-sm hover:border-gray-400 transition-colors">
+                                                        <option value="1" selected>1</option>
+                                                        <option value="2">2</option>
+                                                        <option value="3">3</option>
+                                                        <option value="4">4</option>
+                                                        <option value="5">5</option>
+                                                        <option value="6">6</option>
+                                                        <option value="7">7</option>
+                                                        <option value="8">8</option>
+                                                        <option value="9">9</option>
+                                                        <option value="10">10</option>
+                                                        <option value="11">11</option>
+                                                        <option value="12">12</option>
+                                                        <option value="13">13</option>
+                                                        <option value="14">14</option>
+                                                        <option value="15">15</option>
+                                                        <option value="16">16</option>
+                                                        <option value="17">17</option>
+                                                        <option value="18">18</option>
+                                                        <option value="19">19</option>
+                                                        <option value="20">20</option>
+                                                        <option value="21">21</option>
+                                                        <option value="22">22</option>
+                                                        <option value="23">23</option>
+                                                        <option value="24">24</option>
+                                                        <option value="25">25</option>
+                                                        <option value="26">26</option>
+                                                        <option value="27">27</option>
+                                                        <option value="28">28</option>
+                                                        <option value="29">29</option>
+                                                        <option value="30">30</option>
+                                                        <option value="31">31</option>
+                                                    </select>
+                                                </div>
+                                                <div>
+                                                    <label class="text-xs mb-1.5 block font-medium" style="color: #6B7A8E;">Month</label>
+                                                    <select class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none bg-white shadow-sm hover:border-gray-400 transition-colors">
+                                                        <option>January</option>
+                                                        <option>February</option>
+                                                        <option selected>March</option>
+                                                        <option>April</option>
+                                                        <option>May</option>
+                                                        <option>June</option>
+                                                        <option>July</option>
+                                                        <option>August</option>
+                                                        <option>September</option>
+                                                        <option>October</option>
+                                                        <option>November</option>
+                                                        <option>December</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 13th Cheque -->
+                                        <div class="flex items-center justify-between py-2.5 px-3.5 bg-white rounded-lg border border-gray-200 shadow-sm">
+                                            <span class="text-sm font-medium" style="color: #0A2540;">13th Cheque</span>
+                                            <label class="relative inline-flex items-center cursor-pointer">
+                                                <input type="checkbox" class="sr-only peer">
+                                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2: Fixed Escalation -->
+                    <div class="product-card bg-white rounded-2xl border border-gray-200">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-5 flex-1">
+                                    <div class="w-14 h-14 bg-gradient-to-br from-blue-100 to-blue-50 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="text-lg font-bold mb-1" style="color: #0A2540;">Fixed Escalation Life Annuity</h4>
+                                        <p class="text-base" style="color: #6B7A8E;">Income increases by a fixed percentage each year (1-10%) providing predictable growth</p>
+                                    </div>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer ml-6">
+                                    <input type="checkbox" id="toggle-fixed" class="sr-only peer" onchange="toggleProduct('fixed')">
+                                    <div class="w-12 h-7 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500 shadow-inner"></div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Expandable Configuration -->
+                        <div id="config-fixed" class="config-section border-t border-gray-100 bg-gray-50 hidden">
+                            <div class="p-6">
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                    <!-- Left Column -->
+                                    <div class="space-y-6">
+                                        <!-- Escalation Rate -->
+                                        <div>
+                                            <div class="flex items-center justify-between mb-3">
+                                                <label class="text-sm font-semibold" style="color: #0A2540;">Annual Escalation Rate</label>
+                                                <span id="fixed-escalation-value" class="text-sm font-bold text-blue-600">5%</span>
+                                            </div>
+                                            <input type="range" id="fixed-escalation" min="1" max="10" value="5" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-500" oninput="document.getElementById('fixed-escalation-value').textContent = this.value + '%'">
+                                            <div class="flex justify-between text-xs mt-2" style="color: #9CA3AF;">
+                                                <span>1%</span>
+                                                <span>10%</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Spouse Continuation -->
+                                        <div>
+                                            <div class="flex items-center justify-between mb-3">
+                                                <label class="text-sm font-semibold" style="color: #0A2540;">Spouse Continuation</label>
+                                                <span id="fixed-spouse-value" class="text-sm font-bold text-blue-600">75%</span>
+                                            </div>
+                                            <input type="range" id="fixed-spouse" min="0" max="100" value="75" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-500" oninput="document.getElementById('fixed-spouse-value').textContent = this.value + '%'">
+                                            <div class="flex justify-between text-xs mt-2" style="color: #9CA3AF;">
+                                                <span>0%</span>
+                                                <span>100%</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Guarantee Period -->
+                                        <div>
+                                            <div class="flex items-center justify-between mb-3">
+                                                <label class="text-sm font-semibold" style="color: #0A2540;">Guarantee Period</label>
+                                                <span id="fixed-guarantee-value" class="text-sm font-bold text-blue-600">5 years</span>
+                                            </div>
+                                            <input type="range" id="fixed-guarantee" min="0" max="10" value="5" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-500" oninput="document.getElementById('fixed-guarantee-value').textContent = this.value + ' years'">
+                                            <div class="flex justify-between text-xs mt-2" style="color: #9CA3AF;">
+                                                <span>0 years</span>
+                                                <span>10 years</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right Column -->
+                                    <div class="space-y-6">
+                                        <!-- Annual Increase Date -->
+                                        <div>
+                                            <label class="block text-sm font-semibold mb-3" style="color: #0A2540;">Annual Increase Date</label>
+                                            <div class="grid grid-cols-2 gap-3">
+                                                <div>
+                                                    <label class="text-xs mb-1.5 block font-medium" style="color: #6B7A8E;">Day</label>
+                                                    <select class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none bg-white shadow-sm hover:border-gray-400 transition-colors">
+                                                        <option value="1" selected>1</option>
+                                                        <option value="2">2</option>
+                                                        <option value="3">3</option>
+                                                        <option value="4">4</option>
+                                                        <option value="5">5</option>
+                                                        <option value="6">6</option>
+                                                        <option value="7">7</option>
+                                                        <option value="8">8</option>
+                                                        <option value="9">9</option>
+                                                        <option value="10">10</option>
+                                                        <option value="11">11</option>
+                                                        <option value="12">12</option>
+                                                        <option value="13">13</option>
+                                                        <option value="14">14</option>
+                                                        <option value="15">15</option>
+                                                        <option value="16">16</option>
+                                                        <option value="17">17</option>
+                                                        <option value="18">18</option>
+                                                        <option value="19">19</option>
+                                                        <option value="20">20</option>
+                                                        <option value="21">21</option>
+                                                        <option value="22">22</option>
+                                                        <option value="23">23</option>
+                                                        <option value="24">24</option>
+                                                        <option value="25">25</option>
+                                                        <option value="26">26</option>
+                                                        <option value="27">27</option>
+                                                        <option value="28">28</option>
+                                                        <option value="29">29</option>
+                                                        <option value="30">30</option>
+                                                        <option value="31">31</option>
+                                                    </select>
+                                                </div>
+                                                <div>
+                                                    <label class="text-xs mb-1.5 block font-medium" style="color: #6B7A8E;">Month</label>
+                                                    <select class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none bg-white shadow-sm hover:border-gray-400 transition-colors">
+                                                        <option>January</option>
+                                                        <option>February</option>
+                                                        <option selected>March</option>
+                                                        <option>April</option>
+                                                        <option>May</option>
+                                                        <option>June</option>
+                                                        <option>July</option>
+                                                        <option>August</option>
+                                                        <option>September</option>
+                                                        <option>October</option>
+                                                        <option>November</option>
+                                                        <option>December</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 13th Cheque -->
+                                        <div class="flex items-center justify-between py-2.5 px-3.5 bg-white rounded-lg border border-gray-200 shadow-sm">
+                                            <span class="text-sm font-medium" style="color: #0A2540;">13th Cheque</span>
+                                            <label class="relative inline-flex items-center cursor-pointer">
+                                                <input type="checkbox" class="sr-only peer">
+                                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3: With-Profit -->
+                    <div class="product-card bg-white rounded-2xl border border-gray-200">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-5 flex-1">
+                                    <div class="w-14 h-14 bg-gradient-to-br from-green-100 to-green-50 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-7 h-7 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="text-lg font-bold mb-1" style="color: #0A2540;">With-Profit Life Annuity</h4>
+                                        <p class="text-base" style="color: #6B7A8E;">Income linked to portfolio performance with declared annual bonuses</p>
+                                    </div>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer ml-6">
+                                    <input type="checkbox" id="toggle-profit" class="sr-only peer" onchange="toggleProduct('profit')">
+                                    <div class="w-12 h-7 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500 shadow-inner"></div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Expandable Configuration -->
+                        <div id="config-profit" class="config-section border-t border-gray-100 bg-gray-50 hidden">
+                            <div class="p-6">
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                    <!-- Left Column -->
+                                    <div class="space-y-6">
+                                        <!-- Eligible Portfolios -->
+                                        <div>
+                                            <label class="block text-sm font-semibold mb-3" style="color: #0A2540;">Eligible Portfolios</label>
+                                            <div class="space-y-2 bg-white p-4 rounded-xl border border-gray-200">
+                                                <label class="flex items-center space-x-2">
+                                                    <input type="checkbox" checked class="w-4 h-4 text-blue-500 border-gray-300 rounded focus:ring-blue-500">
+                                                    <span class="text-sm" style="color: #425466;">Balanced Portfolio</span>
+                                                </label>
+                                                <label class="flex items-center space-x-2">
+                                                    <input type="checkbox" checked class="w-4 h-4 text-blue-500 border-gray-300 rounded focus:ring-blue-500">
+                                                    <span class="text-sm" style="color: #425466;">Stable Growth Portfolio</span>
+                                                </label>
+                                                <label class="flex items-center space-x-2">
+                                                    <input type="checkbox" class="w-4 h-4 text-blue-500 border-gray-300 rounded focus:ring-blue-500">
+                                                    <span class="text-sm" style="color: #425466;">Aggressive Growth Portfolio</span>
+                                                </label>
+                                            </div>
+                                            <p class="text-xs mt-2" style="color: #9CA3AF;">Select portfolios with clear, published increase rules</p>
+                                        </div>
+
+                                        <!-- Spouse Continuation -->
+                                        <div>
+                                            <div class="flex items-center justify-between mb-3">
+                                                <label class="text-sm font-semibold" style="color: #0A2540;">Spouse Continuation</label>
+                                                <span id="profit-spouse-value" class="text-sm font-bold text-blue-600">75%</span>
+                                            </div>
+                                            <input type="range" id="profit-spouse" min="0" max="100" value="75" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-500" oninput="document.getElementById('profit-spouse-value').textContent = this.value + '%'">
+                                            <div class="flex justify-between text-xs mt-2" style="color: #9CA3AF;">
+                                                <span>0%</span>
+                                                <span>100%</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Guarantee Period -->
+                                        <div>
+                                            <div class="flex items-center justify-between mb-3">
+                                                <label class="text-sm font-semibold" style="color: #0A2540;">Guarantee Period</label>
+                                                <span id="profit-guarantee-value" class="text-sm font-bold text-blue-600">5 years</span>
+                                            </div>
+                                            <input type="range" id="profit-guarantee" min="0" max="10" value="5" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-500" oninput="document.getElementById('profit-guarantee-value').textContent = this.value + ' years'">
+                                            <div class="flex justify-between text-xs mt-2" style="color: #9CA3AF;">
+                                                <span>0 years</span>
+                                                <span>10 years</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right Column -->
+                                    <div class="space-y-6">
+                                        <!-- Annual Increase Date -->
+                                        <div>
+                                            <label class="block text-sm font-semibold mb-3" style="color: #0A2540;">Annual Increase Date</label>
+                                            <div class="grid grid-cols-2 gap-3">
+                                                <div>
+                                                    <label class="text-xs mb-1.5 block font-medium" style="color: #6B7A8E;">Day</label>
+                                                    <select class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none bg-white shadow-sm hover:border-gray-400 transition-colors">
+                                                        <option value="1" selected>1</option>
+                                                        <option value="2">2</option>
+                                                        <option value="3">3</option>
+                                                        <option value="4">4</option>
+                                                        <option value="5">5</option>
+                                                        <option value="6">6</option>
+                                                        <option value="7">7</option>
+                                                        <option value="8">8</option>
+                                                        <option value="9">9</option>
+                                                        <option value="10">10</option>
+                                                        <option value="11">11</option>
+                                                        <option value="12">12</option>
+                                                        <option value="13">13</option>
+                                                        <option value="14">14</option>
+                                                        <option value="15">15</option>
+                                                        <option value="16">16</option>
+                                                        <option value="17">17</option>
+                                                        <option value="18">18</option>
+                                                        <option value="19">19</option>
+                                                        <option value="20">20</option>
+                                                        <option value="21">21</option>
+                                                        <option value="22">22</option>
+                                                        <option value="23">23</option>
+                                                        <option value="24">24</option>
+                                                        <option value="25">25</option>
+                                                        <option value="26">26</option>
+                                                        <option value="27">27</option>
+                                                        <option value="28">28</option>
+                                                        <option value="29">29</option>
+                                                        <option value="30">30</option>
+                                                        <option value="31">31</option>
+                                                    </select>
+                                                </div>
+                                                <div>
+                                                    <label class="text-xs mb-1.5 block font-medium" style="color: #6B7A8E;">Month</label>
+                                                    <select class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none bg-white shadow-sm hover:border-gray-400 transition-colors">
+                                                        <option>January</option>
+                                                        <option>February</option>
+                                                        <option selected>March</option>
+                                                        <option>April</option>
+                                                        <option>May</option>
+                                                        <option>June</option>
+                                                        <option>July</option>
+                                                        <option>August</option>
+                                                        <option>September</option>
+                                                        <option>October</option>
+                                                        <option>November</option>
+                                                        <option>December</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 13th Cheque -->
+                                        <div class="flex items-center justify-between py-2.5 px-3.5 bg-white rounded-lg border border-gray-200 shadow-sm">
+                                            <span class="text-sm font-medium" style="color: #0A2540;">13th Cheque</span>
+                                            <label class="relative inline-flex items-center cursor-pointer">
+                                                <input type="checkbox" class="sr-only peer">
+                                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 4: Level -->
+                    <div class="product-card bg-white rounded-2xl border border-gray-200">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-5 flex-1">
+                                    <div class="w-14 h-14 bg-gradient-to-br from-amber-100 to-amber-50 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="text-lg font-bold mb-1" style="color: #0A2540;">Level Life Annuity</h4>
+                                        <p class="text-base" style="color: #6B7A8E;">Highest initial income with no annual increases - stays constant throughout</p>
+                                    </div>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer ml-6">
+                                    <input type="checkbox" id="toggle-level" class="sr-only peer" onchange="toggleProduct('level')">
+                                    <div class="w-12 h-7 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500 shadow-inner"></div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Expandable Configuration -->
+                        <div id="config-level" class="config-section border-t border-gray-100 bg-gray-50 hidden">
+                            <div class="p-6">
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                    <!-- Left Column -->
+                                    <div class="space-y-6">
+                                        <!-- Note -->
+                                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                                            <p class="text-sm text-amber-900">
+                                                <strong class="font-semibold">Note:</strong> Level annuities provide the highest initial income but do not increase. Only enable if trustees allow this option for members prioritizing maximum starting income.
+                                            </p>
+                                        </div>
+
+                                        <!-- Spouse Continuation -->
+                                        <div>
+                                            <div class="flex items-center justify-between mb-3">
+                                                <label class="text-sm font-semibold" style="color: #0A2540;">Spouse Continuation</label>
+                                                <span id="level-spouse-value" class="text-sm font-bold text-blue-600">75%</span>
+                                            </div>
+                                            <input type="range" id="level-spouse" min="0" max="100" value="75" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-500" oninput="document.getElementById('level-spouse-value').textContent = this.value + '%'">
+                                            <div class="flex justify-between text-xs mt-2" style="color: #9CA3AF;">
+                                                <span>0%</span>
+                                                <span>100%</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Guarantee Period -->
+                                        <div>
+                                            <div class="flex items-center justify-between mb-3">
+                                                <label class="text-sm font-semibold" style="color: #0A2540;">Guarantee Period</label>
+                                                <span id="level-guarantee-value" class="text-sm font-bold text-blue-600">5 years</span>
+                                            </div>
+                                            <input type="range" id="level-guarantee" min="0" max="10" value="5" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-500" oninput="document.getElementById('level-guarantee-value').textContent = this.value + ' years'">
+                                            <div class="flex justify-between text-xs mt-2" style="color: #9CA3AF;">
+                                                <span>0 years</span>
+                                                <span>10 years</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right Column -->
+                                    <div class="space-y-6">
+                                        <!-- 13th Cheque -->
+                                        <div class="flex items-center justify-between py-2.5 px-3.5 bg-white rounded-lg border border-gray-200 shadow-sm">
+                                            <span class="text-sm font-medium" style="color: #0A2540;">13th Cheque</span>
+                                            <label class="relative inline-flex items-center cursor-pointer">
+                                                <input type="checkbox" class="sr-only peer">
+                                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500"></div>
+                                            </label>
+                                        </div>
+
+                                        <!-- No Increase Note -->
+                                        <div class="bg-gray-100 border border-gray-200 rounded-xl p-4">
+                                            <p class="text-sm" style="color: #6B7A8E;">
+                                                <strong class="font-semibold">No annual increase:</strong> Level annuities maintain the same payment amount throughout.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Living Annuity Configuration Tab -->
+        <div id="content-living" class="tab-content hidden">
+            <div class="mb-8">
+                <h2 class="text-4xl font-bold mb-4" style="color: #0A2540; letter-spacing: -0.02em;">Living Annuity Configuration</h2>
+                <p class="text-lg max-w-3xl" style="color: #425466;">Configure living annuity options where members retain capital with flexible drawdown options. Set portfolio choices, service levels, and ensure compliance with FSCA drawdown limits.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-200 p-12">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" style="color: #0A2540;">Living Annuity Configuration Coming Soon</h3>
+                    <p class="text-base max-w-md mx-auto" style="color: #6B7A8E;">This section will allow you to configure in-fund living annuity options including service levels, portfolio choices, and drawdown rules.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FitScore Weights Tab -->
+        <div id="content-fitscore" class="tab-content hidden">
+            <div class="mb-8">
+                <h2 class="text-4xl font-bold mb-4" style="color: #0A2540; letter-spacing: -0.02em;">FitScore Weights</h2>
+                <p class="text-lg max-w-3xl" style="color: #425466;">Configure how different factors contribute to the overall FitScore calculation. These weights determine which products are recommended to members based on their individual circumstances.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-200 p-12">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" style="color: #0A2540;">FitScore Configuration Coming Soon</h3>
+                    <p class="text-base max-w-md mx-auto" style="color: #6B7A8E;">Define weights for income security, longevity protection, spouse protection, and flexibility factors.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guardrails & Defaults Tab -->
+        <div id="content-guardrails" class="tab-content hidden">
+            <div class="mb-8">
+                <h2 class="text-4xl font-bold mb-4" style="color: #0A2540; letter-spacing: -0.02em;">Guardrails & Defaults</h2>
+                <p class="text-lg max-w-3xl" style="color: #425466;">Set default values and boundaries for member choices. These settings help guide members toward suitable decisions while maintaining flexibility for individual circumstances.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-200 p-12">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" style="color: #0A2540;">Guardrails Configuration Coming Soon</h3>
+                    <p class="text-base max-w-md mx-auto" style="color: #6B7A8E;">Configure minimum/maximum values, default selections, and decision boundaries to protect member interests.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save Bar -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-2xl">
+        <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></div>
+                <span class="text-sm font-medium" style="color: #6B7A8E;">Unsaved changes</span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button class="px-5 py-2.5 text-sm font-semibold rounded-xl border-2 border-gray-300 hover:bg-gray-50 transition-colors" style="color: #425466;">
+                    Discard Changes
+                </button>
+                <button class="px-5 py-2.5 text-sm font-semibold text-blue-600 rounded-xl border-2 border-blue-200 hover:bg-blue-50 transition-colors">
+                    Preview Changes
+                </button>
+                <button class="px-6 py-2.5 text-sm font-semibold text-white bg-blue-500 hover:bg-blue-600 rounded-xl shadow-md transition-colors">
+                    Save Configuration
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        function showTab(tabName) {
+            // Hide all content
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Show selected content
+            document.getElementById('content-' + tabName).classList.remove('hidden');
+            
+            // Update tab buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('border-blue-500', 'text-blue-600');
+                btn.classList.add('border-transparent');
+                btn.style.color = '#6B7A8E';
+            });
+            const activeTab = document.getElementById('tab-' + tabName);
+            activeTab.classList.add('border-blue-500', 'text-blue-600');
+            activeTab.classList.remove('border-transparent');
+        }
+
+        // Toggle product configuration
+        function toggleProduct(productId) {
+            const checkbox = document.getElementById('toggle-' + productId);
+            const config = document.getElementById('config-' + productId);
+            
+            if (checkbox.checked) {
+                config.classList.remove('hidden');
+            } else {
+                config.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
